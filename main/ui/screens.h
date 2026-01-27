@@ -10,6 +10,7 @@ extern "C" {
 typedef struct _objects_t {
     lv_obj_t *shot;
     lv_obj_t *shot_window_obj;
+    lv_obj_t *obj0;
 } objects_t;
 
 extern objects_t objects;

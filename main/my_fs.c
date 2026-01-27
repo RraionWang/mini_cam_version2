@@ -14,6 +14,9 @@
 #include "esp_vfs_fat.h"
 #include "sdmmc_cmd.h"
 #include "driver/sdmmc_host.h"
+#include "driver/spi_master.h"
+#include "driver/sdspi_host.h"
+#include "driver/gpio.h"
 #include "tinyusb_default_config.h"
 
 // #include "sd_test_io.h"
@@ -27,6 +30,11 @@ static const char *TAG = "example";
 
 #define MOUNT_POINT "/sdcard"
 #define EXAMPLE_IS_UHS1    (CONFIG_EXAMPLE_SDMMC_SPEED_UHS_I_SDR50 || CONFIG_EXAMPLE_SDMMC_SPEED_UHS_I_DDR50)
+#define USE_SDSPI 1
+#define SDSPI_CS 45
+#define SDSPI_MOSI 48
+#define SDSPI_CLK 47
+#define SDSPI_MISO 21
 
 #include "lvgl.h"
 #include "my_fs.h"
@@ -74,10 +82,16 @@ static esp_err_t s_example_read_file(const char *path)
 }
 
  sdmmc_card_t *card;
+static bool s_sdspi_bus_inited = false;
+static bool s_sdcard_mounted = false;
+static sdmmc_card_t *s_sdcard = NULL;
 
 sdmmc_card_t*  init_sdcard(void)
 {
     esp_err_t ret;
+    if (s_sdcard_mounted && s_sdcard) {
+        return s_sdcard;
+    }
 
     // Options for mounting the filesystem.
     // If format_if_mount_failed is set to true, SD card will be partitioned and
@@ -100,6 +114,46 @@ sdmmc_card_t*  init_sdcard(void)
     // Please check its source code and implement error recovery when developing
     // production applications.
 
+#if USE_SDSPI
+    ESP_LOGI(TAG, "Using SDSPI peripheral");
+    sdmmc_host_t host = SDSPI_HOST_DEFAULT();
+    host.slot = SPI2_HOST;
+    host.max_freq_khz = SDMMC_FREQ_DEFAULT;
+
+    spi_bus_config_t bus_cfg = {
+        .mosi_io_num = SDSPI_MOSI,
+        .miso_io_num = SDSPI_MISO,
+        .sclk_io_num = SDSPI_CLK,
+        .quadwp_io_num = -1,
+        .quadhd_io_num = -1,
+        .max_transfer_sz = 4000,
+    };
+
+    if (!s_sdspi_bus_inited) {
+        ret = spi_bus_initialize(host.slot, &bus_cfg, SDSPI_DEFAULT_DMA);
+        if (ret == ESP_OK) {
+            s_sdspi_bus_inited = true;
+        }
+    } else {
+        ret = ESP_OK;
+    }
+    if (ret != ESP_OK && ret != ESP_ERR_INVALID_STATE) {
+        ESP_LOGE(TAG, "Failed to init SPI bus (%s)", esp_err_to_name(ret));
+        return NULL;
+    }
+
+    gpio_set_pull_mode(SDSPI_MOSI, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(SDSPI_MISO, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(SDSPI_CLK, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(SDSPI_CS, GPIO_PULLUP_ONLY);
+
+    sdspi_device_config_t slot_config = SDSPI_DEVICE_CONFIG_DEFAULT();
+    slot_config.gpio_cs = SDSPI_CS;
+    slot_config.host_id = host.slot;
+
+    ESP_LOGI(TAG, "Mounting filesystem");
+    ret = esp_vfs_fat_sdspi_mount(mount_point, &host, &slot_config, &mount_config, &card);
+#else
     ESP_LOGI(TAG, "Using SDMMC peripheral");
 
     // By default, SD card frequency is initialized to SDMMC_FREQ_DEFAULT (20MHz)
@@ -171,6 +225,7 @@ host.max_freq_khz =SDMMC_FREQ_HIGHSPEED ;
 
     ESP_LOGI(TAG, "Mounting filesystem");
     ret = esp_vfs_fat_sdmmc_mount(mount_point, &host, &slot_config, &mount_config, &card);
+#endif
 
     if (ret != ESP_OK) {
         if (ret == ESP_FAIL) {
@@ -189,6 +244,8 @@ host.max_freq_khz =SDMMC_FREQ_HIGHSPEED ;
 
     // Card has been initialized, print its properties
     sdmmc_card_print_info(stdout, card);
+    s_sdcard_mounted = true;
+    s_sdcard = card;
 
     // Use POSIX and C standard library functions to work with files:
 

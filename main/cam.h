@@ -1,6 +1,8 @@
 #pragma once 
 
 #include "stdbool.h"
+#include <stddef.h>
+#include <stdint.h>
 #include "lvgl.h"
 
  extern bool g_take_photo  ; 
@@ -11,3 +13,9 @@ void cam_init_and_start(lv_obj_t *ui_container)  ;
     const uint16_t *src,
     uint8_t *dst,
     int pixel_count); 
+
+bool cam_copy_latest_jpeg(uint8_t **io_buf,
+                          size_t *io_buf_size,
+                          size_t *out_len,
+                          uint32_t *out_seq,
+                          uint64_t *out_ts_us);

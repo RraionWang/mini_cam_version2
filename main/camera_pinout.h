@@ -109,7 +109,7 @@
 
 #ifdef CAMERA_MODEL_ESP32S3_EYE
 #define CAM_PIN_PWDN -1
-#define CAM_PIN_RESET-1
+#define CAM_PIN_RESET -1
 #define CAM_PIN_VSYNC 6
 #define CAM_PIN_HREF 7
 #define CAM_PIN_PCLK 13

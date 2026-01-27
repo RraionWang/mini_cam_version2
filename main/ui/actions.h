@@ -7,6 +7,7 @@
 extern "C" {
 #endif
 
+extern void action_record_func(lv_event_t * e);
 
 
 #ifdef __cplusplus

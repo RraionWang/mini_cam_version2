@@ -1,6 +1,7 @@
 {
   "navigation": {
     "selectedUserPageObject": "[camui.eez-project]:/userPages/0",
+    "selectedActionObject": "[camui.eez-project]:/actions/0",
     "selectedFontObject": "[camui.eez-project]:/fonts/0",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Global"
@@ -133,7 +134,6 @@
                   "type": "tabset",
                   "id": "#5a6111ff-0364-4774-98ea-d85559da17d6",
                   "weight": 1,
-                  "selected": 2,
                   "enableClose": false,
                   "children": [
                     {
@@ -200,9 +200,21 @@
               "type": "tabset",
               "id": "EDITORS",
               "weight": 40.977810519169026,
+              "selected": 1,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
               "children": [
+                {
+                  "type": "tab",
+                  "id": "#276f4510-dad8-4f9e-9cf6-c48d6ed6c07c",
+                  "name": "record_func",
+                  "component": "editor",
+                  "config": {
+                    "objectPath": "[camui.eez-project]:/actions/0",
+                    "permanent": false
+                  },
+                  "icon": "material:code"
+                },
                 {
                   "type": "tab",
                   "id": "#6f0383be-ae85-45c1-9663-bdc00bcbd090",
@@ -1326,7 +1338,11 @@
     },
     "[camui.eez-project]:/userPages/0[flow-state]": {
       "selection": {
-        "0": {}
+        "0": {
+          "0": {
+            "$selected": true
+          }
+        }
       },
       "transform": {
         "translate": {

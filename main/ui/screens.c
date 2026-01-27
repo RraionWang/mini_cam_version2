@@ -28,7 +28,7 @@ void create_screen_shot() {
             lv_obj_t *obj = lv_obj_create(parent_obj);
             objects.shot_window_obj = obj;
             lv_obj_set_pos(obj, 0, 0);
-            lv_obj_set_size(obj, 320, 172);
+            lv_obj_set_size(obj, 320, 176);
             lv_obj_clear_flag(obj, LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLLABLE);
         }
         {
@@ -37,6 +37,23 @@ void create_screen_shot() {
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_obj_set_style_text_font(obj, &ui_font_cn_font_16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text(obj, "");
+        }
+        {
+            lv_obj_t *obj = lv_button_create(parent_obj);
+            objects.obj0 = obj;
+            lv_obj_set_pos(obj, 16, 0);
+            lv_obj_set_size(obj, 76, 25);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0xff124976), LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    lv_obj_set_pos(obj, 0, 0);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text(obj, "Button");
+                }
+            }
         }
     }
     
@@ -50,7 +67,7 @@ void tick_screen_shot() {
 
 
 static const char *screen_names[] = { "shot" };
-static const char *object_names[] = { "shot", "shot_window_obj" };
+static const char *object_names[] = { "shot", "shot_window_obj", "obj0" };
 
 
 typedef void (*tick_screen_func_t)();

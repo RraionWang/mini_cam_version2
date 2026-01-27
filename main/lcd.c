@@ -27,7 +27,7 @@
 
 /* LCD settings */
 #define EXAMPLE_LCD_SPI_NUM         (SPI3_HOST)
-#define EXAMPLE_LCD_PIXEL_CLK_HZ    (20 * 1000 * 1000)
+#define EXAMPLE_LCD_PIXEL_CLK_HZ    (40 * 1000 * 1000)
 #define EXAMPLE_LCD_CMD_BITS        (8)
 #define EXAMPLE_LCD_PARAM_BITS      (8)
 #define EXAMPLE_LCD_BITS_PER_PIXEL  (16)
@@ -67,6 +67,7 @@ esp_err_t app_lcd_init(void)
         .quadwp_io_num = GPIO_NUM_NC,
         .quadhd_io_num = GPIO_NUM_NC,
         .max_transfer_sz = EXAMPLE_LCD_H_RES * EXAMPLE_LCD_DRAW_BUFF_HEIGHT * sizeof(uint16_t),
+        
     };
     ESP_RETURN_ON_ERROR(spi_bus_initialize(EXAMPLE_LCD_SPI_NUM, &buscfg, SPI_DMA_CH_AUTO), TAG, "SPI init failed");
 
@@ -77,7 +78,7 @@ esp_err_t app_lcd_init(void)
         .lcd_cmd_bits = EXAMPLE_LCD_CMD_BITS,
         .lcd_param_bits = EXAMPLE_LCD_PARAM_BITS,
         .spi_mode = 0,
-        .trans_queue_depth = 10,
+        .trans_queue_depth = 20,
     };
     ESP_GOTO_ON_ERROR(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)EXAMPLE_LCD_SPI_NUM, &io_config, &lcd_io),
                       err, TAG, "New panel IO failed");
@@ -85,7 +86,7 @@ esp_err_t app_lcd_init(void)
     // ✅ 正确顺序：先创建 panel，再初始化
     const esp_lcd_panel_dev_config_t panel_config = {
         .reset_gpio_num = EXAMPLE_LCD_GPIO_RST,
-        .rgb_endian = LCD_RGB_ENDIAN_RGB,
+        .rgb_endian = LCD_RGB_ENDIAN_BGR,
         .bits_per_pixel = EXAMPLE_LCD_BITS_PER_PIXEL,
     };
     ESP_GOTO_ON_ERROR(esp_lcd_new_panel_st7789(lcd_io, &panel_config, &lcd_panel),
@@ -100,7 +101,7 @@ esp_err_t app_lcd_init(void)
     esp_lcd_panel_set_gap(lcd_panel, 0, 34);
 
     // // ✅ 关闭反色
-    //  esp_lcd_panel_invert_color(lcd_panel, true);
+     esp_lcd_panel_invert_color(lcd_panel, false);
 
     // ✅ 打开背光
     gpio_set_level(EXAMPLE_LCD_GPIO_BL, EXAMPLE_LCD_BL_ON_LEVEL);
@@ -140,7 +141,7 @@ err:
         .double_buffer = EXAMPLE_LCD_DRAW_BUFF_DOUBLE,
         .hres = EXAMPLE_LCD_H_RES,
         .vres = EXAMPLE_LCD_V_RES,
-        .rotation = { .swap_xy = false, .mirror_x = false, .mirror_y = false },
+        .rotation = { .swap_xy = false, .mirror_x = true, .mirror_y = false },
         .flags = { .buff_dma = true, .swap_bytes = true }
     };
     lvgl_disp = lvgl_port_add_disp(&disp_cfg);
