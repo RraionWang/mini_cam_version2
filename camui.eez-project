@@ -12,7 +12,7 @@
       "imports": [],
       "flowSupport": true,
       "displayWidth": 320,
-      "displayHeight": 172,
+      "displayHeight": 240,
       "displayBorderRadius": 0,
       "colorFormat": "BGR",
       "resourceFiles": [],
@@ -104,7 +104,39 @@
   },
   "variables": {
     "objID": "c6c71e16-53e1-217f-d03b-cef56c6b037a",
-    "globalVariables": [],
+    "globalVariables": [
+      {
+        "objID": "b824b95f-4539-48d9-8a60-d8643016549e",
+        "name": "has_sdcard",
+        "type": "boolean",
+        "defaultValue": "true",
+        "persistent": false,
+        "native": true
+      },
+      {
+        "objID": "98ed79f7-62d6-416d-99ec-a4683210ac1e",
+        "name": "dram_percent",
+        "type": "integer",
+        "defaultValue": "100",
+        "persistent": false,
+        "native": true
+      },
+      {
+        "objID": "e0105fb7-ddcf-4c10-f9b0-ee4ba0dc28ab",
+        "name": "psram_percent",
+        "type": "integer",
+        "defaultValue": "100",
+        "persistent": false,
+        "native": true
+      },
+      {
+        "objID": "17cd9425-562e-49e2-ceb4-a8205bc1b162",
+        "name": "hide_obj_flag",
+        "type": "boolean",
+        "defaultValue": "true",
+        "persistent": false
+      }
+    ],
     "structures": [],
     "enums": []
   },
@@ -116,6 +148,24 @@
       "localVariables": [],
       "userProperties": [],
       "name": "record_func",
+      "implementationType": "native"
+    },
+    {
+      "objID": "da64f96d-94b4-4963-9d80-552d8bd2d92a",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "userProperties": [],
+      "name": "analysis_gesture",
+      "implementationType": "native"
+    },
+    {
+      "objID": "c9bb8032-53ee-4438-958b-2ba0e4ac2c3a",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "userProperties": [],
+      "name": "shot",
       "implementationType": "native"
     }
   ],
@@ -151,7 +201,7 @@
               "left": 0,
               "top": 0,
               "width": 320,
-              "height": 176,
+              "height": 240,
               "customInputs": [],
               "customOutputs": [],
               "style": {
@@ -160,17 +210,26 @@
                 "conditionalStyles": [],
                 "childStyles": []
               },
+              "hiddenInEditor": false,
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "d6f6cff8-b95f-4ce0-c597-fcd05d016809",
+                  "eventName": "PRESSED",
+                  "handlerType": "flow",
+                  "action": "analysis_gesture",
+                  "userData": 0
+                }
+              ],
               "identifier": "shot_window_obj",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
               "heightUnit": "px",
               "children": [],
-              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "widgetFlags": "CLICK_FOCUSABLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
               "hiddenFlagType": "literal",
-              "clickableFlag": false,
+              "clickableFlag": true,
               "clickableFlagType": "literal",
               "flagScrollbarMode": "",
               "flagScrollDirection": "",
@@ -188,10 +247,10 @@
             {
               "objID": "884731ca-c3b4-4ad2-c955-457f6df3de48",
               "type": "LVGLLabelWidget",
-              "left": 287,
-              "top": 45,
-              "width": 0,
-              "height": 20,
+              "left": 307,
+              "top": 2,
+              "width": 11,
+              "height": 16,
               "customInputs": [],
               "customOutputs": [],
               "style": {
@@ -202,6 +261,7 @@
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "sd_sbl",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "content",
@@ -222,57 +282,327 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "text_font": "cn_font_16"
+                      "text_font": "MONTSERRAT_14",
+                      "bg_img_recolor": "#000000",
+                      "text_color": "#ff0000"
                     }
                   }
                 }
               },
               "group": "",
               "groupIndex": 0,
-              "text": "",
-              "textType": "literal",
+              "text": "LVGL.LV_SYMBOL_SD_CARD",
+              "textType": "expression",
               "longMode": "WRAP",
               "recolor": false
             },
             {
-              "objID": "192a0fd9-c605-4102-9fd1-4a34ebc0ecd6",
-              "type": "LVGLButtonWidget",
-              "left": 16,
-              "top": 0,
-              "width": 76,
-              "height": 25,
+              "objID": "3f9f5ee9-8ca3-4eaf-9e87-f65e5668994a",
+              "type": "LVGLBarWidget",
+              "left": 17,
+              "top": 5,
+              "width": 64,
+              "height": 10,
               "customInputs": [],
               "customOutputs": [],
               "style": {
-                "objID": "d809fa74-7ced-4a8f-d53b-ce6afd8cfeb7",
+                "objID": "d5d28db7-9f78-4110-99b1-1d6d1d012548",
                 "useStyle": "default",
                 "conditionalStyles": [],
                 "childStyles": []
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "dram_bar",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlag": true,
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "c64d609e-587b-4ce6-ef1a-5ea3ccf99469"
+              },
+              "group": "",
+              "groupIndex": 0,
+              "min": 0,
+              "max": 100,
+              "mode": "NORMAL",
+              "value": "dram_percent",
+              "valueType": "expression",
+              "valueStart": 0,
+              "valueStartType": "literal",
+              "enableAnimation": false
+            },
+            {
+              "objID": "0d480225-1b72-42af-ab57-4bdec26e3af0",
+              "type": "LVGLLabelWidget",
+              "left": 5,
+              "top": 2,
+              "width": 12,
+              "height": 16,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "53497847-ee3c-46df-85b0-6aaca2f7524c",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "lab_dram",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "content",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "293c985b-d6a4-4024-fe4e-ff7909bbd063",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#000000"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "D",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false
+            },
+            {
+              "objID": "f34c485c-59f6-49fa-916f-21c0d89bfb15",
+              "type": "LVGLLabelWidget",
+              "left": 6,
+              "top": 20,
+              "width": 10,
+              "height": 16,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "135bf2ec-bfc6-4b4f-a214-342533716d36",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "lab_psram",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "content",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "c17c2cb4-8f2d-40af-95a3-e7f7a1da3179",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#000000",
+                      "text_color": "#000000"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "P",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false
+            },
+            {
+              "objID": "ab99da97-ddc1-4cf9-8ef6-5a3321beaa26",
+              "type": "LVGLBarWidget",
+              "left": 17,
+              "top": 23,
+              "width": 64,
+              "height": 10,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "b73d2fbe-a4b0-4216-e243-5d0cb6074534",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "psram_bar",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlag": true,
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "12263f66-ac35-4965-9581-545b6f524671"
+              },
+              "group": "",
+              "groupIndex": 0,
+              "min": 0,
+              "max": 100,
+              "mode": "NORMAL",
+              "value": "psram_percent",
+              "valueType": "expression",
+              "valueStart": 0,
+              "valueStartType": "literal",
+              "enableAnimation": false
+            },
+            {
+              "objID": "192eff75-156f-463c-c03c-898dc99c8e16",
+              "type": "LVGLButtonWidget",
+              "left": 138,
+              "top": 184,
+              "width": 45,
+              "height": 45,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "cbdae01e-dc34-4619-9b72-a6a3008cc4d7",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "hiddenInEditor": false,
+              "timeline": [],
+              "eventHandlers": [
+                {
+                  "objID": "8225e6c6-78c6-4aa4-d77e-2a33abac03a9",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "shot",
+                  "userData": 0
+                }
+              ],
+              "identifier": "bt_shot",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlag": true,
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "353522a5-bf78-46a2-a244-4bdfb98be063",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "radius": 90,
+                      "bg_opa": 80,
+                      "bg_color": "#2196f3",
+                      "text_font": "cn_font_16"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0
+            },
+            {
+              "objID": "8961fd9a-f7d7-4e3b-ebce-485385579a33",
+              "type": "LVGLPanelWidget",
+              "left": 0,
+              "top": 0,
+              "width": 320,
+              "height": 240,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "cd5fa863-507d-414c-f1fd-cf7154a4c6b4",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "hiddenInEditor": false,
+              "timeline": [],
+              "eventHandlers": [
+                {
+                  "objID": "eeea7c33-110a-487b-f7b8-2ddb6b8381f9",
+                  "eventName": "CLICKED",
+                  "handlerType": "flow",
+                  "action": "analysis_gesture",
+                  "userData": 0
+                }
+              ],
+              "identifier": "panel_utils",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
               "heightUnit": "px",
               "children": [
                 {
-                  "objID": "becf55b9-819e-4f57-b014-ecc9fb6b1600",
+                  "objID": "9ee41a01-128a-4583-b3fa-e1e5d03b0e94",
                   "type": "LVGLLabelWidget",
-                  "left": 0,
-                  "top": 0,
-                  "width": 52,
-                  "height": 16,
+                  "left": -8,
+                  "top": 120,
+                  "width": 32,
+                  "height": 20,
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
-                    "objID": "15684e78-b299-48d3-e331-89099d4142aa",
+                    "objID": "f7943e0d-0003-490d-f9a2-5047aa0a2677",
                     "useStyle": "default",
                     "conditionalStyles": [],
                     "childStyles": []
                   },
+                  "hiddenInEditor": false,
                   "timeline": [],
                   "eventHandlers": [],
+                  "identifier": "lab_brightness",
                   "leftUnit": "px",
                   "topUnit": "px",
                   "widthUnit": "content",
@@ -289,24 +619,289 @@
                   "disabledStateType": "literal",
                   "states": "",
                   "localStyles": {
-                    "objID": "3e7ac6f0-9233-4e98-b74d-14acbf1beed6",
+                    "objID": "e2614b32-b87a-44e5-c941-c677d8213eb3",
                     "definition": {
                       "MAIN": {
                         "DEFAULT": {
-                          "align": "CENTER"
+                          "text_color": "#000000",
+                          "text_font": "cn_font_16"
                         }
                       }
                     }
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Button",
+                  "text": "亮度",
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false
+                },
+                {
+                  "objID": "def0c3da-d309-491c-df6a-6f2f4376aa9c",
+                  "type": "LVGLSliderWidget",
+                  "left": 61,
+                  "top": 124,
+                  "width": 169,
+                  "height": 12,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "bf385021-032a-4b4c-b88c-8d9bf7db78c7",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": false,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "slider_brightness",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "34679c83-4e1d-4c16-df2d-a61353508207"
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "min": 0,
+                  "minType": "literal",
+                  "max": 100,
+                  "maxType": "literal",
+                  "mode": "NORMAL",
+                  "value": 25,
+                  "valueType": "literal",
+                  "previewValue": 25,
+                  "valueLeft": 0,
+                  "valueLeftType": "literal",
+                  "previewValueLeft": 0,
+                  "enableAnimation": false
+                },
+                {
+                  "objID": "75307838-fd84-406a-c9bd-8f6da2a2cbdd",
+                  "type": "LVGLDropdownWidget",
+                  "left": 61,
+                  "top": 70,
+                  "width": 169,
+                  "height": 40,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "6ce13f53-3c13-46a9-d0a1-5b863584f6f2",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": false,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "db_reso",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "ee71d447-9d21-45ea-bdd5-7f5659c81007",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_font": "cn_font_16"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "options": "1920x720\n1600x1400\n640x480",
+                  "optionsType": "literal",
+                  "selected": 0,
+                  "selectedType": "literal",
+                  "direction": "bottom"
+                },
+                {
+                  "objID": "16dff54c-baa4-4a7e-879a-118da455b4ec",
+                  "type": "LVGLLabelWidget",
+                  "left": -8,
+                  "top": 66,
+                  "width": 48,
+                  "height": 20,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "1751611d-9898-4252-f5e2-c351ffbf5c4d",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": false,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lab_reso",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "content",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "9c787dcf-abc4-4826-c13f-7f8028e7963d",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_color": "#000000",
+                          "text_font": "cn_font_16"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "text": "分辨率",
+                  "textType": "literal",
+                  "longMode": "WRAP",
+                  "recolor": false
+                },
+                {
+                  "objID": "af3d2f2e-89b5-4d02-9a12-0a3e8aa900e6",
+                  "type": "LVGLLabelWidget",
+                  "left": -8,
+                  "top": 34,
+                  "width": 32,
+                  "height": 20,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "01b9793b-5520-4250-dc34-1d6863fa57a0",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": false,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lab_pok",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "content",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "a2e0e435-bf48-4ac3-938a-686f705742cf",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_color": "#000000",
+                          "text_font": "cn_font_16"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "text": "滤镜",
+                  "textType": "literal",
+                  "longMode": "WRAP",
+                  "recolor": false
+                },
+                {
+                  "objID": "5b142b15-596b-4838-93e6-de1b006f6f2c",
+                  "type": "LVGLDropdownWidget",
+                  "left": 61,
+                  "top": 24,
+                  "width": 169,
+                  "height": 40,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "6737139a-cb7c-4bf8-e4e4-16db68bfe447",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": false,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "db_pok",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "653a0aa9-e6cf-41b1-eb81-866ad9f620c9",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_font": "cn_font_16"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "options": "童年失焦\n欧根纱",
+                  "optionsType": "literal",
+                  "selected": 0,
+                  "selectedType": "literal",
+                  "direction": "bottom"
                 }
               ],
-              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
+              "widgetFlags": "CLICK_FOCUSABLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlag": true,
               "hiddenFlagType": "literal",
               "clickableFlag": true,
               "clickableFlagType": "literal",
@@ -318,17 +913,61 @@
               "disabledStateType": "literal",
               "states": "",
               "localStyles": {
-                "objID": "e5be0da5-9697-4c17-fb0f-3626fa5666c1",
+                "objID": "ebcd62fd-6219-4bdf-bc0c-c621fdd0a9c6",
                 "definition": {
                   "MAIN": {
-                    "DEFAULT": {
-                      "bg_color": "#124976"
+                    "SCROLLED": {
+                      "border_opa": 100,
+                      "bg_opa": 100
                     }
                   }
                 }
               },
               "group": "",
               "groupIndex": 0
+            },
+            {
+              "objID": "7e92b2f5-95d3-47af-869b-e43be4d1f7df",
+              "type": "LVGLLabelWidget",
+              "left": 233,
+              "top": 2,
+              "width": 71,
+              "height": 16,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "5e0bfacc-6f38-4790-ebf7-ff22725b86ab",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "lab_reso2",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "content",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "2b99c327-0bb9-4665-dc4b-3149ac0d1e4f"
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "1920x1080",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -349,16 +988,173 @@
             }
           },
           "groupIndex": 0
+        },
+        {
+          "objID": "e67324ea-2188-4dde-be09-8343b4209947",
+          "type": "CallActionActionComponent",
+          "left": 431,
+          "top": 73,
+          "width": 129,
+          "height": 24,
+          "customInputs": [],
+          "customOutputs": [],
+          "action": "analysis_gesture",
+          "userPropertyValues": {
+            "objID": "8ef85996-37e1-44ad-dfab-d6d4baf3112e",
+            "values": {}
+          }
+        },
+        {
+          "objID": "79171306-ff45-4a57-e0fd-989e7bfc3960",
+          "type": "SetVariableActionComponent",
+          "left": 379,
+          "top": 205,
+          "width": 232,
+          "height": 57,
+          "customInputs": [],
+          "customOutputs": [],
+          "entries": [
+            {
+              "objID": "d1e5fc1b-e462-46e4-c8de-0128dba3fc70",
+              "variable": "hide_obj_flag",
+              "value": "!hide_obj_flag"
+            }
+          ]
+        },
+        {
+          "objID": "a568ffd8-51c1-4576-9e98-df730f85103c",
+          "type": "IsTrueActionComponent",
+          "left": 637,
+          "top": 209,
+          "width": 129,
+          "height": 70,
+          "customInputs": [],
+          "customOutputs": [],
+          "value": "hide_obj_flag"
+        },
+        {
+          "objID": "3c2b6b70-935e-4b7f-fa00-5370af10483c",
+          "type": "LVGLActionComponent",
+          "left": 865,
+          "top": 172,
+          "width": 225,
+          "height": 54,
+          "customInputs": [],
+          "customOutputs": [],
+          "actions": [
+            {
+              "objID": "8a0d38b0-b43b-48ad-a794-ac05e7b5def4",
+              "action": "objSetFlagHidden",
+              "object": "panel_utils",
+              "objectType": "literal",
+              "hidden": true,
+              "hiddenType": "literal"
+            }
+          ]
+        },
+        {
+          "objID": "12445762-5a01-47c7-dc3a-f20a043873b4",
+          "type": "LogActionComponent",
+          "left": 658,
+          "top": 380,
+          "width": 137,
+          "height": 54,
+          "customInputs": [
+            {
+              "objID": "7550753c-8e73-4b3b-e2f7-25f16c050141",
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "customOutputs": [],
+          "value": "hide_obj_flag"
+        },
+        {
+          "objID": "9c8f0292-5535-4c01-92a8-9b76eab32a88",
+          "type": "LVGLActionComponent",
+          "left": 865,
+          "top": 279,
+          "width": 231,
+          "height": 54,
+          "customInputs": [],
+          "customOutputs": [],
+          "actions": [
+            {
+              "objID": "6c330b50-0380-42e5-9b46-5cfe6b4b1d7e",
+              "action": "objSetFlagHidden",
+              "object": "panel_utils",
+              "objectType": "literal",
+              "hidden": false,
+              "hiddenType": "literal"
+            }
+          ]
         }
       ],
-      "connectionLines": [],
+      "connectionLines": [
+        {
+          "objID": "532796df-2e16-491a-c82a-6a256d14a18a",
+          "source": "8961fd9a-f7d7-4e3b-ebce-485385579a33",
+          "output": "CLICKED",
+          "target": "e67324ea-2188-4dde-be09-8343b4209947",
+          "input": "@seqin"
+        },
+        {
+          "objID": "f0a9e657-3c5f-44a6-e967-0d0a25719a5b",
+          "source": "811fbcb0-af94-452a-9c11-5d58d35fe1ae",
+          "output": "PRESSED",
+          "target": "e67324ea-2188-4dde-be09-8343b4209947",
+          "input": "@seqin"
+        },
+        {
+          "objID": "dd66d4ba-ccc8-4771-c3d1-947241a82ad6",
+          "source": "811fbcb0-af94-452a-9c11-5d58d35fe1ae",
+          "output": "PRESSED",
+          "target": "79171306-ff45-4a57-e0fd-989e7bfc3960",
+          "input": "@seqin"
+        },
+        {
+          "objID": "316c3f15-74e6-4560-b130-13cbb58b2447",
+          "source": "79171306-ff45-4a57-e0fd-989e7bfc3960",
+          "output": "@seqout",
+          "target": "a568ffd8-51c1-4576-9e98-df730f85103c",
+          "input": "@seqin"
+        },
+        {
+          "objID": "e7d07e4d-2fc5-4b46-ef39-226ca3f8be5a",
+          "source": "a568ffd8-51c1-4576-9e98-df730f85103c",
+          "output": "True",
+          "target": "3c2b6b70-935e-4b7f-fa00-5370af10483c",
+          "input": "@seqin"
+        },
+        {
+          "objID": "0d226dde-1aac-441f-c525-85023ee2d029",
+          "source": "79171306-ff45-4a57-e0fd-989e7bfc3960",
+          "output": "@seqout",
+          "target": "12445762-5a01-47c7-dc3a-f20a043873b4",
+          "input": "@seqin"
+        },
+        {
+          "objID": "a5d50821-a14f-4937-8ce3-ce5e850ac113",
+          "source": "a568ffd8-51c1-4576-9e98-df730f85103c",
+          "output": "False",
+          "target": "9c8f0292-5535-4c01-92a8-9b76eab32a88",
+          "input": "@seqin"
+        },
+        {
+          "objID": "3589b419-3060-458e-8dcb-d69e07ba167e",
+          "source": "8961fd9a-f7d7-4e3b-ebce-485385579a33",
+          "output": "CLICKED",
+          "target": "79171306-ff45-4a57-e0fd-989e7bfc3960",
+          "input": "@seqin"
+        }
+      ],
       "localVariables": [],
       "userProperties": [],
       "name": "shot",
       "left": 0,
       "top": 0,
       "width": 320,
-      "height": 172,
+      "height": 240,
       "isUsedAsUserWidget": false,
       "createAtStart": true,
       "deleteOnScreenUnload": false
@@ -367,7 +1163,40 @@
   "userWidgets": [],
   "lvglStyles": {
     "objID": "a31bd004-35c5-b3fb-5c8b-78ea5c7693b8",
-    "styles": [],
+    "styles": [
+      {
+        "objID": "ffee87e2-10c0-4a60-a270-db2dcc984ec6",
+        "name": "red_sd_symbol",
+        "forWidgetType": "LVGLLabelWidget",
+        "childStyles": [],
+        "definition": {
+          "objID": "ba690980-07d1-4f49-e002-14b36acb55b7",
+          "definition": {
+            "MAIN": {
+              "DEFAULT": {
+                "text_color": "#d74d4d"
+              }
+            }
+          }
+        }
+      },
+      {
+        "objID": "f5d3cc9b-471a-4beb-c710-35b836e7ac6f",
+        "name": "green_sd_symbol",
+        "forWidgetType": "LVGLLabelWidget",
+        "childStyles": [],
+        "definition": {
+          "objID": "030ff392-f4ef-4031-d94a-df31da8c3eb6",
+          "definition": {
+            "MAIN": {
+              "DEFAULT": {
+                "text_color": "#6bbb41"
+              }
+            }
+          }
+        }
+      }
+    ],
     "defaultStyles": {}
   },
   "lvglGroups": {
@@ -392,8 +1221,8 @@
       "descent": 5,
       "glyphs": [],
       "lvglRanges": "32-127",
-      "lvglSymbols": "滤 童年失焦 油画 彩色网点 Dreamcore 暖色复古 冷色忧郁 VHS 噪点 像素风 监控绿 Lomo 单色红 单色黄 单色蓝 单色青 单色品红 单色绿 单色橙 单色紫 灰度黑白 高对比黑镜单色红黄蓝黑白纯童年失焦 油画 彩色网点 Dreamcore 暖色复古 冷色忧郁 VHS 噪点 像素风 监控绿 Lomo网点油画童年失焦原图检查SD卡!录像停止开始录音在2025年遇到你真好。小狮子大飞，这是给你的新年礼物，赶在了2025年之前给你做好，虽然没有那么完美，但是希望这一个世界上仅此一个的小相机，可以给你带来特殊的意义。浏览照片确认上下拍照返回拍照中照片已经保存到了拍照完成一封信",
-      "lvglBinFile": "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DgAAAAAsABbxQAAAQAHoRAAAAAAAAAAAAALAEgAAAAAAEkAyqrhAAAAtAdgAbAAAALgbgAIUAAACqXtmZ6ZnAA+oikACwALANSgHaquqqwDUaAAKpNgAwABoEqDoJB4AAGgYQWoikAAAaAFtQoZAAABoKYAmzhAAAGgAEtEQLIAAaBcgQcgLDABo4EatwABAAAAAAAAAAABAAfg4AAAAAHnAAAApQAACypQAAAIgAClALYAAABhG1AACZAAAATDu7u3XDAACAAAAAABEAAAAAAAAAAAABOLu7u7wAAAswAFYAChAAWQAAVgAKEADRAABWAAoQClAAAFYACxAaAAAAVgq4AAAAAABWAAAAEAB57xu867uxAACwAGcAAAcACwALIFAAsACwAcAGcAsACwBmABxAsACwvLupjBsACwAARQAysACwAAVgAAsACwaqzaqAsACwAAVgAAsACwAAVgAAAACwAAVyRwAACxeby5dAAACxUgAAAAC9xgAAAAAAAAAAEAB6EAABIAAAAiAAAAHBAAALMAAAAEoAAFgAAAu7vbu77LuwAAAAAAAAAAAAMzMxAAAHAADXd5gBkAsAALAAKAGQCwAA2ZmoAZALAACwADgBkAsAALAAKAGQCwAA6qq4AZALAACwACgAQAsAALAAKAAADAAAsDu1ADu5AAAAAAAAAAAAEAB+DwAAMAAAAhAAAACVAAAMEAAAAAwQAJQAAABarbqr+qcAAIMABlAAGgAAgwAGUAAaAACLqqzKqroAAIMABlAAGgAAgwAGUAAaAABaqq3KqqcAAAAABlAAAAALu7u927u7sQAAAAZQAAAAAAAABlAAAAAAAAAGUAAAABAAfg4AAAAKEAAAAAAAAAoQAAAAAAAACsu7tAAAAAAKEAAAAAAAAAoQAAAAARERGyERERAaqqquuqqqoAAAAAoQAAAAAAAACqYgAAAAAAAKFJuCAAAAAAoQAEYAAAAAChAAAAAAAAAKEAAAAAAAAAoQAAAAEAB+DgC7u7vOu7ugALAAAEgAAAAAsAAAdAAAAACwDKrLqqkAALAKAAAADAAAwA2IiIiMAADACxERERwAAMAKAAAADAAAwAyqrKqqAACwACALAwAABIAHgAsDsQAIQGoACwAsIAwKgAALAALBJwMASrgAABAQAH4OAAAABmAAAAAAAAAGYAAAAAERERdxERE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",
+      "lvglSymbols": "欧根纱滤 亮度童年分辨率失焦 油画 彩色网点 Dreamcore 暖色复古 冷色忧郁 VHS 噪点 像素风 监控绿 Lomo 单色红 单色黄 单色蓝 单色青 单色品红 单色绿 单色橙 单色紫 灰度黑白 高对比黑镜单色红黄蓝黑白纯童年失焦 油画 彩色网点 Dreamcore 暖色复古 冷色忧郁 VHS 噪点 像素风 监控绿 Lomo网点油画童年失焦原图检查SD卡!录像停止开始录音在2025年遇到你真好。小狮子大飞，这是给你的新年礼物，赶在了2025年之前给你做好，虽然没有那么完美，但是希望这一个世界上仅此一个的小相机，可以给你带来特殊的意义。浏览照片确认上下拍照返回拍照中照片已经保存到了拍照完成一封信",
+      "lvglBinFile": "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",
       "lvglGlyphs": {
         "encodings": [
           {

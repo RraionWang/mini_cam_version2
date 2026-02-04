@@ -66,9 +66,9 @@ static camera_config_t camera_config = {
     .ledc_channel = LEDC_CHANNEL_0,
 
     .pixel_format = PIXFORMAT_JPEG,
-    .frame_size   = FRAMESIZE_5MP,
+    .frame_size   = FRAMESIZE_VGA,
 
-    .jpeg_quality = 10,
+    .jpeg_quality = 5,
     .fb_count     = 2,
     .fb_location  = CAMERA_FB_IN_PSRAM,
     .grab_mode    = CAMERA_GRAB_LATEST,
@@ -303,15 +303,24 @@ void cam_render_task(void *pvParam)
     cam_dsc.data_size = 240 * 320 * 2;
     cam_dsc.data = cam_buf;
 
-    uint8_t *jpeg_tmp = jpeg_calloc_align(240 * 320 * 2, 16);
+    uint8_t *jpeg_tmp ;
     uint8_t *jpeg_src = NULL;
     size_t jpeg_src_size = 0;
     uint32_t last_seq = 0;
     uint32_t fps_frames = 0;
     uint64_t fps_window_start = esp_timer_get_time();
 
+
+    jpeg_tmp = (uint8_t *)heap_caps_malloc(240 * 320 * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+if (jpeg_tmp == NULL) {
+    ESP_LOGE(TAG, "Failed to allocate jpeg_tmp in PSRAM!");
+    vTaskDelete(NULL);
+}
+
+
     while (1)
     {
+        
         if (!g_camera_streaming) {
             vTaskDelay(pdMS_TO_TICKS(50));
             continue;
@@ -343,13 +352,22 @@ void cam_render_task(void *pvParam)
             if (jpeg_dec_open(&cfg, &dec) == JPEG_ERR_OK &&
                 jpeg_dec_parse_header(dec, &io, &info) == JPEG_ERR_OK) {
                 io.outbuf = jpeg_tmp;
-                if (jpeg_dec_process(dec, &io) == JPEG_ERR_OK) {
-                    memcpy(cam_buf, jpeg_tmp, cam_dsc.data_size);
-                    lvgl_port_lock(1);
-                    lv_image_set_src(cam_img_obj, &cam_dsc);
-                    lvgl_port_unlock();
-                    fps_frames++;
-                }
+
+               if (jpeg_dec_process(dec, &io) == JPEG_ERR_OK) {
+    // 关键：在操作 cam_buf 前必须加锁，因为 LVGL 随时可能读取它
+    if (lvgl_port_lock(pdMS_TO_TICKS(20))) { 
+        vTaskDelay(2);
+        memcpy(cam_buf, jpeg_tmp, cam_dsc.data_size);
+        lv_image_set_src(cam_img_obj, &cam_dsc);
+        lv_obj_invalidate(cam_img_obj); // 强制提醒更新
+        lvgl_port_unlock();
+        fps_frames++;
+    } else {
+        ESP_LOGW(TAG, "Skipping frame: LVGL port busy");
+    }
+}
+
+
                 jpeg_dec_close(dec);
             }
         }
@@ -467,23 +485,26 @@ void cam_init_and_start(lv_obj_t *ui_container)
     }
 
     g_camera_streaming = true;
-    xTaskCreatePinnedToCore(
+    xTaskCreatePinnedToCoreWithCaps(
         cam_capture_task,
         "cam_capture",
         8 * 1024,
         NULL,
         6,
         NULL,
-        0
+        0,
+        MALLOC_CAP_SPIRAM
     );
-    xTaskCreatePinnedToCore(
+    xTaskCreatePinnedToCoreWithCaps(
         cam_render_task,
         "cam_task",
-        20 * 1024,
+        8 * 1024,
         ui_container,
         5,
         NULL,
-        1
+        1,
+        MALLOC_CAP_SPIRAM
+
     );
     // xTaskCreatePinnedToCore(
     //     cam_save_task,

@@ -2,6 +2,8 @@
   "navigation": {
     "selectedUserPageObject": "[camui.eez-project]:/userPages/0",
     "selectedActionObject": "[camui.eez-project]:/actions/0",
+    "selectedGlobalVariableObject": "[camui.eez-project]:/variables/globalVariables/0",
+    "selectedStyleObject": "[camui.eez-project]:/lvglStyles/styles/1",
     "selectedFontObject": "[camui.eez-project]:/fonts/0",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Global"
@@ -25,7 +27,7 @@
           },
           {
             "type": "border",
-            "selected": 1,
+            "selected": 0,
             "size": 141.5,
             "location": "right",
             "children": [
@@ -200,13 +202,13 @@
               "type": "tabset",
               "id": "EDITORS",
               "weight": 40.977810519169026,
-              "selected": 1,
+              "selected": 2,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
               "children": [
                 {
                   "type": "tab",
-                  "id": "#276f4510-dad8-4f9e-9cf6-c48d6ed6c07c",
+                  "id": "#89f8c10e-209c-401d-b9ca-4e0255923716",
                   "name": "record_func",
                   "component": "editor",
                   "config": {
@@ -214,6 +216,18 @@
                     "permanent": false
                   },
                   "icon": "material:code"
+                },
+                {
+                  "type": "tab",
+                  "id": "#00df50a2-77fe-40bf-adac-920a24e22a35",
+                  "name": "Settings",
+                  "component": "editor",
+                  "config": {
+                    "objectPath": "[camui.eez-project]:/settings",
+                    "subObjectPath": "[camui.eez-project]:/settings",
+                    "permanent": false
+                  },
+                  "icon": "material:settings"
                 },
                 {
                   "type": "tab",
@@ -225,29 +239,6 @@
                     "permanent": false
                   },
                   "icon": "svg:page"
-                },
-                {
-                  "type": "tab",
-                  "id": "#6c0ef8f8-b76b-4f64-ba70-cccf5ebc5133",
-                  "name": "cn_font_16",
-                  "component": "editor",
-                  "config": {
-                    "objectPath": "[camui.eez-project]:/fonts/0",
-                    "permanent": false
-                  },
-                  "icon": "material:font_download"
-                },
-                {
-                  "type": "tab",
-                  "id": "#11208754-1505-4b18-80ae-2769ac6719c6",
-                  "name": "Settings",
-                  "component": "editor",
-                  "config": {
-                    "objectPath": "[camui.eez-project]:/settings",
-                    "subObjectPath": "[camui.eez-project]:/settings",
-                    "permanent": false
-                  },
-                  "icon": "material:settings"
                 }
               ],
               "active": true
@@ -260,7 +251,7 @@
                 {
                   "type": "tabset",
                   "id": "#98e51b55-53a2-4c28-b38a-1675bc4acc34",
-                  "weight": 1.330078125,
+                  "weight": 1.5272727272727273,
                   "children": [
                     {
                       "type": "tab",
@@ -275,7 +266,7 @@
                 {
                   "type": "tabset",
                   "id": "#6d60a589-e4d9-4977-b1e0-84d172e2b1aa",
-                  "weight": 1.669921875,
+                  "weight": 1.4727272727272727,
                   "children": [
                     {
                       "type": "tab",
@@ -489,7 +480,7 @@
             {
               "type": "tabset",
               "id": "RUNTIME-EDITORS",
-              "weight": 1,
+              "weight": 0.7003768844221105,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
               "children": [
@@ -510,8 +501,8 @@
             {
               "type": "row",
               "id": "#531633ab-ca9d-4947-bb22-f28fabe29800",
-              "weight": 0,
-              "width": 320,
+              "weight": 0.29962311557788945,
+              "width": 477,
               "children": [
                 {
                   "type": "tabset",
@@ -1330,8 +1321,8 @@
       "selection": {},
       "transform": {
         "translate": {
-          "x": 0,
-          "y": 0
+          "x": -891.6,
+          "y": -69.515
         },
         "scale": 1
       }
@@ -1339,17 +1330,15 @@
     "[camui.eez-project]:/userPages/0[flow-state]": {
       "selection": {
         "0": {
-          "0": {
-            "$selected": true
-          }
+          "0": {}
         }
       },
       "transform": {
         "translate": {
-          "x": -173.28833333333324,
-          "y": -188.13
+          "x": -778.5104545454543,
+          "y": -201.5352272727273
         },
-        "scale": 1.1
+        "scale": 0.9
       },
       "timeline": {
         "isEditorActive": false,
@@ -1453,8 +1442,8 @@
       "selection": {},
       "transform": {
         "translate": {
-          "x": 0,
-          "y": 0
+          "x": 350,
+          "y": 688
         },
         "scale": 1
       }
@@ -1478,6 +1467,12 @@
         },
         "scale": 1
       }
+    },
+    "[camui.eez-project]:/lvglStyles/styles[tree-state]": {
+      "0": {},
+      "1": {
+        "$selected": true
+      }
     }
   },
   "activeOutputSection": 0,
@@ -1495,10 +1490,11 @@
   "lvglPart": "INDICATOR",
   "lvglState": "DEFAULT",
   "lvglExpandedPropertiesGroup": [
-    "TEXT"
+    "TEXT",
+    "BACKGROUND"
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,
-  "flowZoom": 1.1,
+  "flowZoom": 0.9,
   "implementationLanguage": "C"
 }

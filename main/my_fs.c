@@ -18,7 +18,8 @@
 #include "driver/sdspi_host.h"
 #include "driver/gpio.h"
 #include "tinyusb_default_config.h"
-
+#include "vars.h"
+#include "esp_lvgl_port.h"
 // #include "sd_test_io.h"
 #if SOC_SDMMC_IO_POWER_EXTERNAL
 #include "sd_pwr_ctrl_by_on_chip_ldo.h"
@@ -30,7 +31,7 @@ static const char *TAG = "example";
 
 #define MOUNT_POINT "/sdcard"
 #define EXAMPLE_IS_UHS1    (CONFIG_EXAMPLE_SDMMC_SPEED_UHS_I_SDR50 || CONFIG_EXAMPLE_SDMMC_SPEED_UHS_I_DDR50)
-#define USE_SDSPI 1
+#define USE_SDSPI 0
 #define SDSPI_CS 45
 #define SDSPI_MOSI 48
 #define SDSPI_CLK 47
@@ -209,9 +210,9 @@ host.max_freq_khz =SDMMC_FREQ_HIGHSPEED ;
 
 
 
-    slot_config.clk = 39;
-    slot_config.cmd = 38;
-    slot_config.d0 = 40;
+    slot_config.clk = SDSPI_CLK;
+    slot_config.cmd = SDSPI_MOSI;
+    slot_config.d0 = SDSPI_MISO;
     // slot_config.d1 = 41;
     // slot_config.d2 = 14;
     // slot_config.d3 = 47;
@@ -516,9 +517,6 @@ void fill_jpg_list(lv_obj_t *list)
             // 1. 创建列表按钮
             lv_obj_t * btn = lv_list_add_button(list, LV_SYMBOL_IMAGE, name);
 
-            // 确保键盘焦点落在浏览页面的组，而不是默认的 main 组
-            lv_group_add_obj(g_focus_group_browser_page, btn);
-
             // 2. 绑定聚焦事件
             // 我们不传 flowState，而是直接传 NULL 或者特定的上下文
             lv_obj_add_event_cb(btn, my_jpg_preview_cb, LV_EVENT_FOCUSED, NULL);
@@ -532,6 +530,91 @@ void fill_jpg_list(lv_obj_t *list)
 
 
 
-// 
+// sd卡检测任务
+
+#define SD_DETECT_GPIO    (2)
+#define SD_POLL_INTERVAL_MS (300)  // 每 300ms 检测一次
 
 
+
+
+
+
+
+
+
+static  void sd_card_detect_task(void *pvParameters)
+{
+    // 配置 GPIO2 为输入，带上拉（确保拔出时为高）
+    gpio_config_t io_conf = {
+        .intr_type = GPIO_INTR_DISABLE,
+        .mode = GPIO_MODE_INPUT,
+        .pin_bit_mask = (1ULL << SD_DETECT_GPIO),
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_ENABLE
+    };
+    gpio_config(&io_conf);
+
+    bool card_inserted = true;
+    bool current_state;
+    bool last_state =false;
+
+
+
+    ESP_LOGI(TAG, "SD card detect task started. GPIO%d with pull-up.", SD_DETECT_GPIO);
+
+    while (1) {
+
+        current_state = (gpio_get_level(SD_DETECT_GPIO)==1);
+        if(current_state == last_state){
+            continue;
+
+        }else{
+
+              lvgl_port_lock(50);
+
+
+            if(current_state == true){
+                 ESP_LOGI(TAG, "✅ SD card inserted!");
+                
+              lv_obj_set_style_text_color(
+            objects.sd_sbl,
+            lv_color_hex(0x00C853),   // 好看的绿色
+            LV_PART_MAIN
+        );
+            }else{
+                 ESP_LOGI(TAG, "❌ SD card removed!");
+              lv_obj_set_style_text_color(
+             objects.sd_sbl,
+            lv_color_hex(0xD50000),   // 好看的红色
+            LV_PART_MAIN
+        );
+            }
+            last_state  = current_state ; 
+
+
+
+            lvgl_port_unlock() ; 
+        }
+
+  
+
+        
+            // if (gpio_get_level(SD_DETECT_GPIO)==1) {
+            //     ESP_LOGI(TAG, "✅ SD card inserted!");
+              
+            // } else {
+            //     ESP_LOGI(TAG, "❌ SD card removed!");
+            //     // 可在此处触发卸载 SD 卡
+            // }
+        
+
+        vTaskDelay(pdMS_TO_TICKS(SD_POLL_INTERVAL_MS));
+    }
+}
+
+
+void start_sd_detect_task(void)
+{
+    xTaskCreateWithCaps(sd_card_detect_task, "sd_detect", 1024*4, NULL, 5, NULL,MALLOC_CAP_SPIRAM);
+}

@@ -7,6 +7,16 @@
 extern "C" {
 #endif
 
+// Style: red_sd_symbol
+lv_style_t *get_style_red_sd_symbol_MAIN_DEFAULT();
+void add_style_red_sd_symbol(lv_obj_t *obj);
+void remove_style_red_sd_symbol(lv_obj_t *obj);
+
+// Style: green_sd_symbol
+lv_style_t *get_style_green_sd_symbol_MAIN_DEFAULT();
+void add_style_green_sd_symbol(lv_obj_t *obj);
+void remove_style_green_sd_symbol(lv_obj_t *obj);
+
 
 
 #ifdef __cplusplus

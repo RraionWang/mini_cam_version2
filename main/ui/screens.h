@@ -10,7 +10,20 @@ extern "C" {
 typedef struct _objects_t {
     lv_obj_t *shot;
     lv_obj_t *shot_window_obj;
-    lv_obj_t *obj0;
+    lv_obj_t *bt_shot;
+    lv_obj_t *panel_utils;
+    lv_obj_t *sd_sbl;
+    lv_obj_t *dram_bar;
+    lv_obj_t *lab_dram;
+    lv_obj_t *lab_psram;
+    lv_obj_t *psram_bar;
+    lv_obj_t *lab_brightness;
+    lv_obj_t *slider_brightness;
+    lv_obj_t *db_reso;
+    lv_obj_t *lab_reso;
+    lv_obj_t *lab_pok;
+    lv_obj_t *db_pok;
+    lv_obj_t *lab_reso2;
 } objects_t;
 
 extern objects_t objects;

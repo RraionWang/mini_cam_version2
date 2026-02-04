@@ -135,8 +135,8 @@
 #define CAM_PIN_HREF 5
 #define CAM_PIN_PCLK 17
 #define CAM_PIN_XCLK 7
-#define CAM_PIN_SIOD 12
-#define CAM_PIN_SIOC 13
+#define CAM_PIN_SIOD 13
+#define CAM_PIN_SIOC 12
 
 #define CAM_PIN_D0 8  //y2
 #define CAM_PIN_D1 46      //y3
